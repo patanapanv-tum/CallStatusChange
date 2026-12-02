@@ -1,0 +1,5 @@
+<design:component label="Omni - All Available After Call">
+    <design:attribute name="sourceStatusApiName" label="Switch only from status (API name)" />
+    <design:attribute name="targetStatusApiName" label="Switch to status (API name)" />
+    <design:attribute name="delaySeconds" label="Delay after Voice Call tab is closed (seconds)" />
+</design:component>

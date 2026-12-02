@@ -1,0 +1,22 @@
+<!--
+  Hidden utility-bar background component.
+  When the agent closes a Voice Call tab (Omni closes the voice work item),
+  wait delaySeconds, then switch the agent from the source presence status
+  (default "Phone - Available") to the target status (default "All - Available")
+  if they are still on it and have no other voice call open.
+-->
+<aura:component implements="lightning:backgroundUtilityItem" controller="OmniAfterCallStatusController" access="global">
+    <aura:attribute name="sourceStatusApiName" type="String" default="AvailableforVoice"
+        description="Only switch when the agent's current status has this API name." />
+    <aura:attribute name="targetStatusApiName" type="String" default="All_Available"
+        description="API name of the status to switch to after the call." />
+    <aura:attribute name="delaySeconds" type="Integer" default="5"
+        description="Seconds to wait after the Voice Call tab is closed before switching." />
+
+    <lightning:omniToolkitAPI aura:id="omniToolkit" />
+
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}" />
+    <aura:handler event="lightning:omniChannelWorkClosed" action="{!c.onWorkClosed}" />
+    <aura:handler event="lightning:omniChannelWorkAccepted" action="{!c.onWorkAccepted}" />
+    <aura:handler event="lightning:omniChannelStatusChanged" action="{!c.onStatusChanged}" />
+</aura:component>
